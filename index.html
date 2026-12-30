@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratório interativo de algoritmos: ordenação, busca, pilhas e filas.">
+  <meta name="theme-color" content="#111b2c">
+  <title>AlgoLab · Laboratório de algoritmos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AlgoLab, início">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Algo<span>Lab</span><small>TRAPREX DIGITAL STUDIO</small></span>
+      </a>
+      <div class="top-meta"><span class="dot"></span> LAB INTERATIVO <span class="divider"></span> PT-BR</div>
+      <a class="github" href="https://github.com/traprex/algolab" target="_blank" rel="noopener noreferrer">Código-fonte <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="hero">
+      <div><div class="eyebrow"><span></span> CIÊNCIA DA COMPUTAÇÃO · LAB 01</div><h1>Lógica em <em>movimento.</em></h1><p>Explore algoritmos e estruturas de dados, observe cada operação e entenda por que ela acontece.</p></div>
+      <div class="hero-stat"><span>07</span><div><strong>Algoritmos e estruturas</strong><p>Execução determinística · Sem dependências</p></div></div>
+    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title"><span class="eyebrow">EXPLORE</span><span class="kbd">01–07</span></div>
+        <nav aria-label="Algoritmos">
+          <p>ORDENAÇÃO</p>
+          <button type="button" class="algo active" data-algo="insertion" aria-pressed="true"><span class="algo-icon">↳</span><span>Insertion Sort<small>Inserção incremental</small></span><span class="algo-num">01</span></button>
+          <button type="button" class="algo" data-algo="bubble" aria-pressed="false"><span class="algo-icon">⇄</span><span>Bubble Sort<small>Trocas adjacentes</small></span><span class="algo-num">02</span></button>
+          <button type="button" class="algo" data-algo="selection" aria-pressed="false"><span class="algo-icon">⌄</span><span>Selection Sort<small>Seleção do mínimo</small></span><span class="algo-num">03</span></button>
+          <p>BUSCA</p>
+          <button type="button" class="algo" data-algo="linear" aria-pressed="false"><span class="algo-icon">→</span><span>Busca Linear<small>Varredura sequencial</small></span><span class="algo-num">04</span></button>
+          <button type="button" class="algo" data-algo="binary" aria-pressed="false"><span class="algo-icon">÷</span><span>Busca Binária<small>Dividir e conquistar</small></span><span class="algo-num">05</span></button>
+          <p>ESTRUTURAS</p>
+          <button type="button" class="algo" data-algo="stack" aria-pressed="false"><span class="algo-icon">≡</span><span>Pilha<small>LIFO</small></span><span class="algo-num">06</span></button>
+          <button type="button" class="algo" data-algo="queue" aria-pressed="false"><span class="algo-icon">↔</span><span>Fila<small>FIFO</small></span><span class="algo-num">07</span></button>
+        </nav>
+        <div class="sidebar-note"><span class="mini-icon">ⓘ</span><div><strong>Aprenda fazendo.</strong><p>Altere os valores de entrada e compare o comportamento de cada algoritmo.</p></div></div>
+      </aside>
+      <main>
+        <section class="panel workspace" aria-labelledby="algo-name">
+          <div class="panel-heading">
+            <div><div class="eyebrow" id="algo-group">ORDENAÇÃO</div><h2 id="algo-name">Insertion Sort</h2><p id="principle"></p></div>
+            <span class="badge" id="property">ESTÁVEL</span>
+          </div>
+          <form id="data-form" class="input-area">
+            <div class="field values-field"><label for="data">DADOS DE ENTRADA <span class="subtle">· até 24 inteiros</span></label><input id="data" name="data" value="42, 17, 65, 28, 9, 51, 34, 12" autocomplete="off" spellcheck="false"></div>
+            <div id="search-fields" class="field target-field" hidden><label for="target">ALVO</label><input id="target" value="28" placeholder="28" autocomplete="off"></div>
+            <button type="submit" class="button primary" id="prepare">Preparar vetor</button>
+            <button type="button" class="button outlined" id="randomize" title="Gerar oito valores aleatórios">⟳ Aleatório</button>
+            <button type="button" class="button outlined" id="sort-entry" hidden>Ordenar entrada</button>
+          </form>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div id="structure-actions" class="structure-actions" hidden>
+            <div class="field"><label for="op-value">VALOR</label><input id="op-value" value="30" autocomplete="off"></div>
+            <button type="button" class="button primary" id="push">Inserir</button>
+            <button type="button" class="button outlined" id="pop">Retirar</button>
+            <button type="button" class="button outlined" id="peek">Consultar</button>
+            <span class="subtle" id="op-guide">Operações no estado final</span>
+          </div>
+          <div class="visual-header">
+            <div><span class="dot visual-dot"></span><strong>VISUALIZAÇÃO</strong><span class="subtle" id="array-length">8 itens</span></div>
+            <span id="mode-chip" class="mode-chip">VETOR</span>
+          </div>
+          <div class="chart" id="chart" aria-label="Visualização dos valores"></div>
+          <div id="key-info" class="key-info" hidden></div>
+          <div class="legend"><span><i class="legend-default"></i> Pendente</span><span><i class="legend-active"></i> Em análise</span><span><i class="legend-done"></i> Resolvido</span><span><i class="legend-dim"></i> Fora do intervalo</span></div>
+          <div class="progress-area"><span id="frame-label">Passo 1 / 1</span><input type="range" id="seek" min="0" max="0" value="0" aria-label="Ir a um passo"><span id="progress-percent">0%</span></div>
+          <div class="playback">
+            <div class="play-buttons">
+              <button class="button square" type="button" id="reset" aria-label="Voltar ao início" title="Voltar ao início">⟲</button>
+              <button class="button square" type="button" id="prev" aria-label="Passo anterior" title="Passo anterior">◀|</button>
+              <button class="button primary play-button" type="button" id="play">▶ Reproduzir</button>
+              <button class="button square" type="button" id="next" aria-label="Próximo passo" title="Próximo passo">|▶</button>
+              <button class="button square" type="button" id="end" aria-label="Ir ao fim" title="Ir ao fim">⏭</button>
+            </div>
+            <div class="speed"><label for="speed">Velocidade</label><select id="speed"><option value="1000">0,5×</option><option value="500" selected>1×</option><option value="250">2×</option><option value="100">5×</option></select></div>
+          </div>
+          <div class="step-description"><span class="step-icon">›_</span><div><span class="eyebrow">OPERAÇÃO ATUAL</span><p id="description" aria-live="polite">Preparando visualização…</p></div></div>
+        </section>
+        <section class="metrics" aria-label="Métricas do algoritmo">
+          <div class="metric"><span>COMPARAÇÕES</span><strong id="comparisons">0</strong><small>Valores examinados</small></div>
+          <div class="metric"><span id="writes-caption">ESCRITAS</span><strong id="writes">0</strong><small id="writes-detail">Alterações no vetor</small></div>
+          <div class="metric"><span id="operations-caption">PASSO ATUAL</span><strong id="operations">0</strong><small id="operations-detail">Quadros da visualização</small></div>
+          <div class="metric accent"><span>COMPLEXIDADE MÉDIA</span><strong id="complexity-avg">O(n²)</strong><small>Custo teórico</small></div>
+        </section>
+        <div class="details-grid">
+          <section class="panel detail">
+            <div class="eyebrow">ANÁLISE</div><h3>Complexidade assintótica</h3>
+            <div class="complexity-row"><span>Melhor caso</span><strong id="c-best"></strong></div>
+            <div class="complexity-row"><span>Caso médio</span><strong id="c-avg"></strong></div>
+            <div class="complexity-row"><span>Pior caso</span><strong id="c-worst"></strong></div>
+            <div class="complexity-row"><span>Espaço auxiliar</span><strong id="c-space"></strong></div>
+            <p class="footnote" id="complexity-note">Complexidade do algoritmo, não da visualização. Cada quadro mantém uma cópia do vetor.</p>
+          </section>
+          <section class="panel detail">
+            <div class="eyebrow">CONCEITO</div><h3 id="concept-title">Como funciona</h3><p id="idea"></p>
+            <h3>O que estamos medindo?</h3><p id="action"></p>
+            <div class="callout"><strong>Dica de exploração</strong><p id="tip"></p></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer>AlgoLab · Demonstração educativa de algoritmos e estruturas de dados <span>TRAPREX / SOFTWARE ENGINEERING</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
